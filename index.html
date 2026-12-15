@@ -10,7 +10,7 @@
     />
     <link rel="canonical" href="https://www.daxi57.com/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261215-2" />
     <script>
       (function () {
         try {
@@ -695,10 +695,10 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
               var shift = -((sy * 0.35) % 640);
               marquee.style.transform = "translate3d(" + shift.toFixed(1) + "px, 0, 0)";
             }
-            if (heroVisual && sy < 900) {
-              var yShift = sy * 0.12;
-              var rot = Math.min(10, sy * 0.012);
-              heroVisual.style.transform = "translate3d(0, " + yShift.toFixed(1) + "px, 0) rotateX(" + rot.toFixed(2) + "deg)";
+            if (heroVisual && sy < 700) {
+              var yShift = Math.min(24, sy * 0.035);
+              var rot = Math.min(6, sy * 0.008);
+              heroVisual.style.transform = "translate3d(0, " + (-yShift).toFixed(1) + "px, 0) rotateX(" + rot.toFixed(2) + "deg)";
             }
           }
 

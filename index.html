@@ -24,6 +24,19 @@
     </script>
   </head>
   <body>
+    <!-- Top Glowing Scroll Progress Bar -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Ambient Dark Aurora + Parallax Grid + Interactive Particle Canvas -->
+    <div class="bg-stage" aria-hidden="true">
+      <div class="orb orb-1" data-parallax="0.16"></div>
+      <div class="orb orb-2" data-parallax="-0.14"></div>
+      <div class="orb orb-3" data-parallax="0.1"></div>
+    </div>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#top">
@@ -66,75 +79,140 @@
     <main id="top" class="container">
       <!-- Hero -->
       <section class="hero">
-        <div class="pill-row">
-          <span class="pill pill-accent">Daxi57 Studio · daxi57.com</span>
-          <span class="pill pill-teal">
-            <span data-i18n="zh">自有地端工作站・敏感文件不上雲</span>
-            <span data-i18n="en">On-Premise Workstations · Offline Privacy Option</span>
-          </span>
-          <span class="pill">
-            <span data-i18n="zh">全線上非同步交付</span>
-            <span data-i18n="en">100% Async Remote Delivery</span>
-          </span>
+        <div class="hero-grid">
+          <div>
+            <div class="pill-row">
+              <span class="pill pill-accent">Daxi57 Studio · daxi57.com</span>
+              <span class="pill pill-teal">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="zh">自有地端工作站・敏感文件不上雲</span>
+                <span data-i18n="en">On-Premise Workstations · Offline Privacy</span>
+              </span>
+            </div>
+
+            <h1 data-i18n="zh">把重複耗時的文件與資料，交給精準可驗證的自動化流程。</h1>
+            <h1 data-i18n="en">Document OCR, Data Cleaning &amp; Python Automation — Engineered for Privacy.</h1>
+
+            <p class="hero-lead" data-i18n="zh">
+              Daxi57 Studio 專注於 <strong>PDF／掃描檔批次 OCR 轉 Excel・Word</strong>、<strong>多檔資料清洗整併</strong>與 <strong>Python 輕量自動化工具</strong>。結合程式化校對與自有本地 GPU 工作站，讓大量檔案交付更快、格式更乾淨，且機密資料不必外流至第三方雲端。
+            </p>
+            <p class="hero-lead" data-i18n="en">
+              Daxi57 Studio specializes in <strong>batch PDF/scan OCR to Excel &amp; Word</strong>, <strong>multi-file Excel/CSV cleaning</strong>, and <strong>lightweight Python batch automation</strong>. Programmatic QA keeps deliverables clean and verifiable, with dedicated local GPU workstations available when sensitive files must stay strictly offline.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#contact">
+                <span data-i18n="zh">索取報價與小樣本測試</span>
+                <span data-i18n="en">Request a Quote / Sample</span>
+              </a>
+              <a class="btn" href="#showcase">
+                <span data-i18n="zh">查看處理前後範例</span>
+                <span data-i18n="en">View Before &amp; After</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Animated Live Pipeline Preview Card (scroll parallax) -->
+          <div class="hero-visual-wrap" data-hero-parallax>
+            <div class="scanner-card">
+              <div class="scanner-topbar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>daxi57-pipeline · local-offline-mode</span>
+                <span class="chip-ok">QA PASS</span>
+              </div>
+              <div class="scanner-stage">
+                <div class="laser-beam" aria-hidden="true"></div>
+                <div class="scan-row">
+                  <span class="scan-raw">scan_p01.pdf [skew]</span>
+                  <span class="scan-arrow">━━▶</span>
+                  <span class="scan-clean">2026-03-02 · 5,000 ✓</span>
+                </div>
+                <div class="scan-row">
+                  <span class="scan-raw">raw_big5.csv [dup]</span>
+                  <span class="scan-arrow">━━▶</span>
+                  <span class="scan-clean">UTF-8 · deduped ✓</span>
+                </div>
+                <div class="scan-row">
+                  <span class="scan-raw">scan_p02.pdf [blur]</span>
+                  <span class="scan-arrow">━━▶</span>
+                  <span class="scan-flag">FLAG p.2 · review</span>
+                </div>
+                <div class="scan-row">
+                  <span class="scan-raw">84_pages_mix.pdf</span>
+                  <span class="scan-arrow">━━▶</span>
+                  <span class="scan-clean">42 renamed + .xlsx ✓</span>
+                </div>
+              </div>
+              <div class="scanner-footer">
+                <span data-i18n="zh">雲端上傳量：0 Bytes（離線模式）</span>
+                <span data-i18n="en">Cloud upload: 0 Bytes (Offline tier)</span>
+                <span style="color: #67e8f9;">100% Async</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <h1 data-i18n="zh">把重複、耗時的文件與資料整理，交給精準可驗證的自動化流程。</h1>
-        <h1 data-i18n="en">Structured document conversion, data cleaning, and Python automation — built for accuracy and privacy.</h1>
-
-        <p class="hero-lead" data-i18n="zh">
-          Daxi57 Studio 專注於 <strong>PDF／掃描檔批次 OCR 轉 Excel・Word</strong>、<strong>多檔資料清洗整併</strong>與 <strong>Python 輕量自動化工具</strong>。結合程式化校對與自有本地運算設備，讓大量檔案交付更快、格式更乾淨，且機密資料不必外流至第三方雲端。
-        </p>
-        <p class="hero-lead" data-i18n="en">
-          Daxi57 Studio specializes in <strong>batch PDF/scan OCR to Excel &amp; Word</strong>, <strong>multi-file Excel/CSV cleaning</strong>, and <strong>lightweight Python batch automation</strong>. Programmatic validation keeps deliverables clean and reproducible, with dedicated local workstations available when confidential files must stay offline.
-        </p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#contact">
-            <span data-i18n="zh">索取報價與小樣本測試</span>
-            <span data-i18n="en">Request a Quote / Sample</span>
-          </a>
-          <a class="btn" href="#showcase">
-            <span data-i18n="zh">查看處理前後範例</span>
-            <span data-i18n="en">View Before &amp; After Examples</span>
-          </a>
-        </div>
-
-        <div class="trust-strip">
-          <div class="trust-item">
-            <strong data-i18n="zh">規格先確認・先測樣本</strong>
-            <strong data-i18n="en">Sample-First Verification</strong>
-            <span data-i18n="zh">大量案件先試做 1–2 頁確認格式，無誤再正式製作</span>
-            <span data-i18n="en">Test 1–2 sample pages to lock schema before full batch runs</span>
+        <!-- Animated Count-Up Spec Strip -->
+        <div class="metrics-strip">
+          <div class="metric-card reveal" style="--delay: 0ms">
+            <div class="metric-num"><span data-count="100">0</span>%</div>
+            <div class="metric-label">
+              <span data-i18n="zh">可選全程地端離線處理</span>
+              <span data-i18n="en">Optional Offline Local Processing</span>
+            </div>
           </div>
-          <div class="trust-item">
-            <strong data-i18n="zh">程式校對 + 異常標註</strong>
-            <strong data-i18n="en">Automated QA &amp; Anomaly Flags</strong>
-            <span data-i18n="zh">不只輸出檔案，同時標記模糊頁、缺漏值與加總異常</span>
-            <span data-i18n="en">Deliverables include anomaly lists for blurry scans or mismatched sums</span>
+          <div class="metric-card reveal" style="--delay: 80ms">
+            <div class="metric-num">≤ <span data-count="12">0</span>h</div>
+            <div class="metric-label">
+              <span data-i18n="zh">非同步文字回覆時效</span>
+              <span data-i18n="en">Async Written Response SLA</span>
+            </div>
           </div>
-          <div class="trust-item">
-            <strong data-i18n="zh">非同步文字協作</strong>
-            <strong data-i18n="en">Async Written Workflow</strong>
-            <span data-i18n="zh">免開會、免到場，12 小時內文字回覆，留存完整規格紀錄</span>
-            <span data-i18n="en">Clear written specs, no meetings needed, replies within 12 hours</span>
+          <div class="metric-card reveal" style="--delay: 160ms">
+            <div class="metric-num"><span data-count="0">0</span> KB</div>
+            <div class="metric-label">
+              <span data-i18n="zh">離線保密模式第三方上傳</span>
+              <span data-i18n="en">External Upload in Offline Mode</span>
+            </div>
+          </div>
+          <div class="metric-card reveal" style="--delay: 240ms">
+            <div class="metric-num"><span data-count="2">0</span>×</div>
+            <div class="metric-label">
+              <span data-i18n="zh">交付後 3 日內免費微調</span>
+              <span data-i18n="en">Free Revisions Within 3 Days</span>
+            </div>
           </div>
         </div>
       </section>
 
+      <!-- Scroll-Driven Horizontal Marquee Ribbon -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="scroll-marquee">
+          <span class="marquee-item"><span class="marquee-dot"></span>PDF / SCAN OCR → EXCEL</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>ON-PREMISE GPU WORKSTATIONS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>MULTI-FILE DATA CLEANING</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>PYTHON BATCH AUTOMATION</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>AUTOMATED QA CHECKSUMS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>ZERO CLOUD EXPOSURE OPTION</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>PDF / SCAN OCR → EXCEL</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>ON-PREMISE GPU WORKSTATIONS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>MULTI-FILE DATA CLEANING</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>PYTHON BATCH AUTOMATION</span>
+        </div>
+      </div>
+
       <!-- Services -->
       <section id="services">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Services</span>
-            <h2 data-i18n="zh">核心接案服務與參考起價</h2>
-            <h2 data-i18n="en">Core Services &amp; Starting Rates</h2>
-            <p class="section-sub" data-i18n="zh">所有項目均採固定範圍報價，開工前確認交付格式與期限，交付後 3 日內含 2 次原規格內免費微調。</p>
-            <p class="section-sub" data-i18n="en">Fixed-scope pricing agreed upfront. Every delivery includes 2 complimentary in-scope revisions within 3 days.</p>
-          </div>
+        <div class="section-head reveal">
+          <span class="section-kicker">Services</span>
+          <h2 data-i18n="zh">核心接案服務與參考起價</h2>
+          <h2 data-i18n="en">Core Services &amp; Starting Rates</h2>
+          <p class="section-sub" data-i18n="zh">所有項目均採固定範圍報價，開工前確認交付格式與期限，交付後 3 日內含 2 次原規格內免費微調。</p>
+          <p class="section-sub" data-i18n="en">Fixed-scope pricing agreed upfront. Every delivery includes 2 complimentary in-scope revisions within 3 days.</p>
         </div>
 
         <div class="grid-2">
-          <article class="card">
+          <article class="card tilt-card reveal" style="--delay: 0ms">
             <div class="card-top">
               <span class="tag">OCR · PDF → Excel / Word</span>
               <span class="price-tag">NT$ 1,000+</span>
@@ -153,7 +231,7 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card tilt-card reveal" style="--delay: 90ms">
             <div class="card-top">
               <span class="tag">Excel · CSV · Data Prep</span>
               <span class="price-tag">NT$ 1,500+</span>
@@ -172,7 +250,7 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card tilt-card reveal" style="--delay: 140ms">
             <div class="card-top">
               <span class="tag">Python · Automation</span>
               <span class="price-tag">NT$ 3,000+</span>
@@ -191,7 +269,7 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card tilt-card reveal" style="--delay: 220ms">
             <div class="card-top">
               <span class="tag">EN ↔ 繁中 · Technical Docs</span>
               <span class="price-tag">NT$ 1,200+</span>
@@ -214,9 +292,9 @@
 
       <!-- Local Privacy Highlight -->
       <section id="privacy">
-        <div class="privacy-card">
+        <div class="privacy-card reveal">
           <div>
-            <span class="section-kicker" style="color: var(--teal)">Data Confidentiality</span>
+            <span class="section-kicker" style="color: var(--emerald)">Data Confidentiality</span>
             <h3 data-i18n="zh">為什麼選擇 Daxi57 Studio？自有地端工作站，資料可以完全不上雲。</h3>
             <h3 data-i18n="en">Dedicated Local Workstations — Your Confidential Files Never Leave Our Hardware.</h3>
             <p data-i18n="zh">
@@ -228,20 +306,20 @@
           </div>
           <div class="privacy-points">
             <div class="privacy-point">
-              <strong data-i18n="zh">1. 零第三方模型訓練風險</strong>
-              <strong data-i18n="en">1. Zero Cloud Training Exposure</strong>
+              <strong data-i18n="zh">01 · 零第三方模型訓練風險</strong>
+              <strong data-i18n="en">01 · Zero Cloud Training Exposure</strong>
               <span data-i18n="zh">離線模式不傳送任何原始文件至外部雲端平台</span>
               <span data-i18n="en">Offline tier sends zero raw payloads to external AI services</span>
             </div>
             <div class="privacy-point">
-              <strong data-i18n="zh">2. 驗收後清理原始檔</strong>
-              <strong data-i18n="en">2. Clean Post-Delivery Wipe</strong>
+              <strong data-i18n="zh">02 · 驗收後清理原始檔</strong>
+              <strong data-i18n="en">02 · Clean Post-Delivery Wipe</strong>
               <span data-i18n="zh">確認結案並過保固微調期後，清除專案暫存與原始檔</span>
               <span data-i18n="en">Working files and source data removed once sign-off is complete</span>
             </div>
             <div class="privacy-point">
-              <strong data-i18n="zh">3. 範圍與權限透明</strong>
-              <strong data-i18n="en">3. Clear Scope Boundaries</strong>
+              <strong data-i18n="zh">03 · 範圍與權限透明</strong>
+              <strong data-i18n="en">03 · Clear Scope Boundaries</strong>
               <span data-i18n="zh">報價前先確認是否需要離線保密處理與檔案交付方式</span>
               <span data-i18n="en">Offline handling and transfer method agreed explicitly before kickoff</span>
             </div>
@@ -251,19 +329,17 @@
 
       <!-- Showcase -->
       <section id="showcase">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Showcase</span>
-            <h2 data-i18n="zh">處理前後範例展示（公開／模擬資料）</h2>
-            <h2 data-i18n="en">Before &amp; After Technical Examples (Synthetic Data)</h2>
-            <p class="section-sub" data-i18n="zh">為保護客戶隱私，以下展示皆以模擬資料呈現實際交付品質、資料結構與異常檢查方式。</p>
-            <p class="section-sub" data-i18n="en">To respect client confidentiality, examples below use synthetic datasets illustrating deliverable structure and QA validation.</p>
-          </div>
+        <div class="section-head reveal">
+          <span class="section-kicker">Showcase</span>
+          <h2 data-i18n="zh">處理前後範例展示（公開／模擬資料）</h2>
+          <h2 data-i18n="en">Before &amp; After Technical Examples (Synthetic Data)</h2>
+          <p class="section-sub" data-i18n="zh">為保護客戶隱私，以下展示皆以模擬資料呈現實際交付品質、資料結構與異常檢查方式。</p>
+          <p class="section-sub" data-i18n="en">To respect client confidentiality, examples below use synthetic datasets illustrating deliverable structure and QA validation.</p>
         </div>
 
         <div class="showcase-list">
           <!-- Case 1 -->
-          <article class="showcase-card">
+          <article class="showcase-card reveal">
             <div class="showcase-header">
               <div>
                 <h3 data-i18n="zh">範例 01｜掃描多欄 PDF 報表 → 結構化 Excel（附自動核對摘要）</h3>
@@ -282,6 +358,7 @@ INV-2026-042  2026.3.5    耗材補充     880   x 12 = 10,560
 --- Page 2 Header Repeated ---
 INV-2026-043  115/03/08   檢測費(含稅)  [模糊] x 1  =  3,200</pre>
               </div>
+              <div class="ba-connector" aria-hidden="true">➔</div>
               <div class="ba-box ba-after">
                 <span class="ba-label">After · Clean Excel + QA Flag Column</span>
                 <table class="mini-table">
@@ -327,7 +404,7 @@ INV-2026-043  115/03/08   檢測費(含稅)  [模糊] x 1  =  3,200</pre>
           </article>
 
           <!-- Case 2 -->
-          <article class="showcase-card">
+          <article class="showcase-card reveal">
             <div class="showcase-header">
               <div>
                 <h3 data-i18n="zh">範例 02｜多份雜亂 Excel／CSV 批次清洗與去重整併</h3>
@@ -346,6 +423,7 @@ INV-2026-043  115/03/08   檢測費(含稅)  [模糊] x 1  =  3,200</pre>
 file_02.xlsx (UTF8): ID       | 手機       | 總計
                      c-001    | ０９１２３４５６７８ | 2400  (duplicate)</pre>
               </div>
+              <div class="ba-connector" aria-hidden="true">➔</div>
               <div class="ba-box ba-after">
                 <span class="ba-label">After · Unified Schema + Audit Log</span>
                 <pre class="mono-block">Master output: clean_master_2026.xlsx
@@ -358,7 +436,7 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
           </article>
 
           <!-- Case 3 -->
-          <article class="showcase-card">
+          <article class="showcase-card reveal">
             <div class="showcase-header">
               <div>
                 <h3 data-i18n="zh">範例 03｜Python 批次檔案整理與報表自動化腳本</h3>
@@ -376,6 +454,7 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
 ├── scan_202603_all.pdf  (84 pages mixed)
 └── manual_tracking.xlsx (copy-pasted by hand)</pre>
               </div>
+              <div class="ba-connector" aria-hidden="true">➔</div>
               <div class="ba-box ba-after">
                 <span class="ba-label">After · Single Command (&lt; 15 sec)</span>
                 <pre class="mono-block">output/
@@ -389,42 +468,47 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
         </div>
       </section>
 
-      <!-- Workflow -->
+      <!-- Scroll-Driven Laser Timeline Workflow -->
       <section id="workflow">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Workflow</span>
-            <h2 data-i18n="zh">透明、非同步的合作流程</h2>
-            <h2 data-i18n="en">Transparent, Async 4-Step Workflow</h2>
-            <p class="section-sub" data-i18n="zh">全程以文字清楚對齊規格，免去反覆通話與來回猜測。</p>
-            <p class="section-sub" data-i18n="en">Written specs from start to finish—predictable timelines with no unnecessary meetings.</p>
-          </div>
+        <div class="section-head reveal">
+          <span class="section-kicker">Workflow</span>
+          <h2 data-i18n="zh">透明、非同步的合作流程</h2>
+          <h2 data-i18n="en">Transparent, Async 4-Step Workflow</h2>
+          <p class="section-sub" data-i18n="zh">向下捲動即可看到每個階段如何銜接——全程以文字對齊規格，免去反覆通話。</p>
+          <p class="section-sub" data-i18n="en">Written specs from start to finish—predictable timelines with zero unnecessary meetings.</p>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-num">1</span>
+        <div class="timeline-wrap" id="workflow-timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-fill"></div>
+          </div>
+
+          <div class="timeline-step reveal">
+            <span class="timeline-node">1</span>
             <h3 data-i18n="zh">提供樣本與需求</h3>
             <h3 data-i18n="en">Share Sample &amp; Scope</h3>
             <p data-i18n="zh">傳送 1–2 頁樣本（可遮蔽敏資）、總檔數／頁數、期望輸出格式與截止日期。</p>
             <p data-i18n="en">Send 1–2 redacted sample pages, total volume, desired output format, and deadline.</p>
           </div>
-          <div class="step-card">
-            <span class="step-num">2</span>
+
+          <div class="timeline-step reveal">
+            <span class="timeline-node">2</span>
             <h3 data-i18n="zh">確認報價與格式</h3>
             <h3 data-i18n="en">Lock Quote &amp; Schema</h3>
             <p data-i18n="zh">12 小時內回覆固定報價、交期與是否啟用地端離線處理；大量案可先確認小樣本成品。</p>
             <p data-i18n="en">Receive fixed pricing and timeline within 12 hours; optional mini-sample check for large batches.</p>
           </div>
-          <div class="step-card">
-            <span class="step-num">3</span>
-            <h3 data-i18n="zh">批次製作與校對</h3>
-            <h3 data-i18n="en">Batch Run &amp; QA</h3>
-            <p data-i18n="zh">執行自動化處理並搭配規則校對與人工抽檢，整理異常標記摘要。</p>
+
+          <div class="timeline-step reveal">
+            <span class="timeline-node">3</span>
+            <h3 data-i18n="zh">批次製作與程式校對</h3>
+            <h3 data-i18n="en">Batch Run &amp; Automated QA</h3>
+            <p data-i18n="zh">執行自動化處理並搭配規則校對與人工抽檢，整理異常標記摘要，確保資料乾淨無誤。</p>
             <p data-i18n="en">Automated processing combined with validation checks and manual spot-auditing.</p>
           </div>
-          <div class="step-card">
-            <span class="step-num">4</span>
+
+          <div class="timeline-step reveal">
+            <span class="timeline-node">4</span>
             <h3 data-i18n="zh">驗收交付與微調</h3>
             <h3 data-i18n="en">Delivery &amp; Revisions</h3>
             <p data-i18n="zh">交付成品與檢查摘要；3 日內含 2 次原規格內免費微調，結案後依約清除原始檔。</p>
@@ -435,25 +519,23 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
 
       <!-- Inquiry / Contact -->
       <section id="contact">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Inquiry</span>
-            <h2 data-i18n="zh">需求詢價與合作聯絡</h2>
-            <h2 data-i18n="en">Start a Project / Request a Quote</h2>
-          </div>
+        <div class="section-head reveal">
+          <span class="section-kicker">Inquiry</span>
+          <h2 data-i18n="zh">需求詢價與合作聯絡</h2>
+          <h2 data-i18n="en">Start a Project / Request a Quote</h2>
         </div>
 
-        <div class="inquiry-box">
+        <div class="inquiry-box reveal">
           <div>
-            <h3 style="margin-top: 0" data-i18n="zh">直接來信或貼上右側範本，最快 12 小時內報價</h3>
-            <h3 style="margin-top: 0" data-i18n="en">Email us or send the brief — receive a fixed quote within 12 hours</h3>
-            <p data-i18n="zh">
+            <h3 style="margin-top: 0; color: #ffffff;" data-i18n="zh">直接來信或貼上右側範本，最快 12 小時內報價</h3>
+            <h3 style="margin-top: 0; color: #ffffff;" data-i18n="en">Email us or send the brief — receive a fixed quote within 12 hours</h3>
+            <p style="color: var(--text-muted);" data-i18n="zh">
               歡迎直接來信至 <strong><a href="mailto:hello@daxi57.com">hello@daxi57.com</a></strong>，或透過接案平台（如 <strong>Tasker 出任務</strong>）站內訊息傳送需求與樣本檔案；若屬高度機密檔案，可於確認合作後再安排加密傳輸。
             </p>
-            <p data-i18n="en">
+            <p style="color: var(--text-muted);" data-i18n="en">
               Email your brief directly to <strong><a href="mailto:hello@daxi57.com">hello@daxi57.com</a></strong>, or message us via your preferred freelancing platform (e.g., <strong>Tasker</strong>). Encrypted file transfer can be arranged for confidential documents upon kickoff.
             </p>
-            <div style="margin: 14px 0 16px;">
+            <div style="margin: 16px 0 18px;">
               <a class="btn btn-primary" href="mailto:hello@daxi57.com?subject=%5BDaxi57%20Studio%5D%20Project%20Inquiry">
                 <span data-i18n="zh">寄信至 hello@daxi57.com</span>
                 <span data-i18n="en">Email hello@daxi57.com</span>
@@ -485,7 +567,7 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
 5. Target deadline: (YYYY-MM-DD)</pre>
 
             <div>
-              <button type="button" class="btn btn-primary" id="copy-brief-btn">
+              <button type="button" class="btn" id="copy-brief-btn">
                 <span data-i18n="zh">複製詢價範本</span>
                 <span data-i18n="en">Copy Brief Template</span>
               </button>
@@ -503,7 +585,7 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
           <a href="#services"><span data-i18n="zh">服務項目</span><span data-i18n="en">Services</span></a>
           <a href="#privacy"><span data-i18n="zh">地端保密</span><span data-i18n="en">Local Privacy</span></a>
           <a href="#showcase"><span data-i18n="zh">範例展示</span><span data-i18n="en">Showcase</span></a>
-          <a href="#contact"><span data-i18n="zh">需求詢價</span><span data-i18n="en">Inquiry</span></a>
+          <a href="#workflow"><span data-i18n="zh">合作流程</span><span data-i18n="en">Workflow</span></a>
           <a href="mailto:hello@daxi57.com">hello@daxi57.com</a>
         </div>
       </div>
@@ -512,6 +594,9 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
     <script>
       (function () {
         var root = document.documentElement;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* 1. Language Switcher */
         var buttons = document.querySelectorAll("[data-set-lang]");
         function applyLang(lang) {
           root.setAttribute("data-lang", lang);
@@ -519,9 +604,7 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
           buttons.forEach(function (btn) {
             btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === lang ? "true" : "false");
           });
-          try {
-            localStorage.setItem("daxi57_lang", lang);
-          } catch (e) {}
+          try { localStorage.setItem("daxi57_lang", lang); } catch (e) {}
         }
         applyLang(root.getAttribute("data-lang") === "en" ? "en" : "zh");
         buttons.forEach(function (btn) {
@@ -530,6 +613,7 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
           });
         });
 
+        /* 2. Copy Inquiry Template */
         var copyBtn = document.getElementById("copy-brief-btn");
         var status = document.getElementById("copy-status");
         if (copyBtn) {
@@ -544,6 +628,224 @@ file_02.xlsx (UTF8): ID       | 手機       | 總計
               });
             }
           });
+        }
+
+        /* 3. Scroll-Reveal & Animated Counters */
+        var reveals = document.querySelectorAll(".reveal");
+        var counters = document.querySelectorAll("[data-count]");
+        function animateCount(el) {
+          if (el.dataset.done) return;
+          el.dataset.done = "1";
+          var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+          if (reducedMotion || target === 0) {
+            el.textContent = String(target);
+            return;
+          }
+          var duration = 900;
+          var start = performance.now();
+          function tick(now) {
+            var t = Math.min(1, (now - start) / duration);
+            var eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+
+        if ("IntersectionObserver" in window && !reducedMotion) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                entry.target.querySelectorAll("[data-count]").forEach(animateCount);
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.14 });
+          reveals.forEach(function (el) { io.observe(el); });
+        } else {
+          reveals.forEach(function (el) { el.classList.add("is-visible"); });
+          counters.forEach(animateCount);
+        }
+
+        /* 4. Scroll-Driven Progress, Parallax, Marquee, Active Nav & Laser Timeline */
+        var marquee = document.getElementById("scroll-marquee");
+        var heroVisual = document.querySelector("[data-hero-parallax]");
+        var timeline = document.getElementById("workflow-timeline");
+        var timelineSteps = timeline ? timeline.querySelectorAll(".timeline-step") : [];
+        var sections = document.querySelectorAll("main section[id]");
+        var navLinks = document.querySelectorAll(".nav a[href^='#']");
+        var scrollRaf = null;
+        var lastScrollY = window.scrollY || 0;
+        var scrollVelocity = 0;
+
+        function onScrollFrame() {
+          scrollRaf = null;
+          var sy = window.scrollY || window.pageYOffset || 0;
+          scrollVelocity = Math.max(-40, Math.min(40, sy - lastScrollY));
+          lastScrollY = sy;
+
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var progress = Math.min(1, Math.max(0, sy / maxScroll));
+          root.style.setProperty("--scroll-progress", progress.toFixed(4));
+          root.style.setProperty("--scroll-y", sy.toFixed(1) + "px");
+
+          if (!reducedMotion) {
+            if (marquee) {
+              var shift = -((sy * 0.35) % 640);
+              marquee.style.transform = "translate3d(" + shift.toFixed(1) + "px, 0, 0)";
+            }
+            if (heroVisual && sy < 900) {
+              var yShift = sy * 0.12;
+              var rot = Math.min(10, sy * 0.012);
+              heroVisual.style.transform = "translate3d(0, " + yShift.toFixed(1) + "px, 0) rotateX(" + rot.toFixed(2) + "deg)";
+            }
+          }
+
+          /* Laser timeline fill driven directly by scroll position */
+          if (timeline) {
+            var rect = timeline.getBoundingClientRect();
+            var vh = window.innerHeight || 800;
+            var triggerY = vh * 0.68;
+            var tProg = (triggerY - rect.top) / Math.max(1, rect.height);
+            tProg = Math.min(1, Math.max(0, tProg));
+            timeline.style.setProperty("--timeline-progress", tProg.toFixed(4));
+            timelineSteps.forEach(function (step) {
+              var sRect = step.getBoundingClientRect();
+              if (sRect.top + 36 <= triggerY) {
+                step.classList.add("is-lit");
+              } else {
+                step.classList.remove("is-lit");
+              }
+            });
+          }
+
+          /* Active nav highlight */
+          var currentId = "";
+          sections.forEach(function (sec) {
+            var r = sec.getBoundingClientRect();
+            if (r.top <= 180) currentId = sec.id;
+          });
+          navLinks.forEach(function (a) {
+            a.classList.toggle("is-active", a.getAttribute("href") === "#" + currentId);
+          });
+        }
+
+        function requestScrollTick() {
+          if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame);
+        }
+        window.addEventListener("scroll", requestScrollTick, { passive: true });
+        window.addEventListener("resize", requestScrollTick, { passive: true });
+        onScrollFrame();
+
+        /* 5. Cursor Glow + 3D Card Tilt & Border Spotlight */
+        if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+          window.addEventListener("pointermove", function (e) {
+            root.style.setProperty("--mx", e.clientX + "px");
+            root.style.setProperty("--my", e.clientY + "px");
+          }, { passive: true });
+
+          document.querySelectorAll(".tilt-card").forEach(function (card) {
+            card.addEventListener("pointermove", function (e) {
+              var r = card.getBoundingClientRect();
+              var px = (e.clientX - r.left) / r.width;
+              var py = (e.clientY - r.top) / r.height;
+              card.style.setProperty("--card-x", (px * 100).toFixed(1) + "%");
+              card.style.setProperty("--card-y", (py * 100).toFixed(1) + "%");
+              var rx = (0.5 - py) * 7;
+              var ry = (px - 0.5) * 7;
+              card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-4px)";
+            });
+            card.addEventListener("pointerleave", function () {
+              card.style.transform = "";
+            });
+          });
+        }
+
+        /* 6. Lightweight Interactive Constellation Canvas (reacts to scroll velocity) */
+        var canvas = document.getElementById("particle-canvas");
+        if (canvas && !reducedMotion) {
+          var ctx = canvas.getContext("2d");
+          var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var particles = [];
+          var count = 48;
+          var mouse = { x: -9999, y: -9999 };
+
+          function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          resize();
+          window.addEventListener("resize", resize, { passive: true });
+          window.addEventListener("pointermove", function (e) {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+          }, { passive: true });
+
+          for (var i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.45,
+              vy: (Math.random() - 0.5) * 0.45,
+              r: 1.2 + Math.random() * 1.8,
+              hue: i % 3 === 0 ? "56, 189, 248" : (i % 3 === 1 ? "167, 139, 250" : "52, 211, 153")
+            });
+          }
+
+          function draw() {
+            ctx.clearRect(0, 0, w, h);
+            scrollVelocity *= 0.9;
+
+            for (var i = 0; i < particles.length; i++) {
+              var p = particles[i];
+              p.x += p.vx;
+              p.y += p.vy - scrollVelocity * 0.14;
+              if (p.x < -10) p.x = w + 10;
+              if (p.x > w + 10) p.x = -10;
+              if (p.y < -10) p.y = h + 10;
+              if (p.y > h + 10) p.y = -10;
+
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(" + p.hue + ", 0.72)";
+              ctx.fill();
+
+              for (var j = i + 1; j < particles.length; j++) {
+                var q = particles[j];
+                var dx = p.x - q.x;
+                var dy = p.y - q.y;
+                var dist = dx * dx + dy * dy;
+                if (dist < 17000) {
+                  var alpha = (1 - dist / 17000) * 0.22;
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(q.x, q.y);
+                  ctx.strokeStyle = "rgba(96, 165, 250, " + alpha.toFixed(3) + ")";
+                  ctx.lineWidth = 1;
+                  ctx.stroke();
+                }
+              }
+
+              var mdx = p.x - mouse.x;
+              var mdy = p.y - mouse.y;
+              var mdist = mdx * mdx + mdy * mdy;
+              if (mdist < 26000) {
+                var malpha = (1 - mdist / 26000) * 0.45;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = "rgba(34, 211, 238, " + malpha.toFixed(3) + ")";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+            requestAnimationFrame(draw);
+          }
+          requestAnimationFrame(draw);
         }
       })();
     </script>

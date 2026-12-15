@@ -29,6 +29,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
   background: var(--bg);
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -42,6 +43,7 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
   position: relative;
 }
 
@@ -176,10 +178,13 @@ a:hover {
 
 /* ===== Header ===== */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 40;
-  background: rgba(5, 8, 20, 0.68);
+  background: rgba(5, 8, 20, 0.78);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
@@ -285,7 +290,7 @@ a:hover {
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 46px 22px 84px;
+  padding: 106px 22px 84px;
 }
 
 section {

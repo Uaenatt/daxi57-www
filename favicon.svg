@@ -1,4 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Daxi57 Studio">
-  <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
-  <path d="M18 18h14c9.4 0 16 5.6 16 14s-6.6 14-16 14H18V18zm9 7.2v13.6h4.8c4.6 0 7.4-2.5 7.4-6.8s-2.8-6.8-7.4-6.8H27z" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bgA" cx="30%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#13224a"/>
+      <stop offset="52%" stop-color="#080e22"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </radialGradient>
+    <radialGradient id="glowA" cx="56%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gradSpineA" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="gradArcA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="52%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="scanA" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#22d3ee" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#6ee7b7" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlowA" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base -->
+  <rect width="512" height="512" fill="url(#bgA)"/>
+  <rect width="512" height="512" fill="url(#glowA)"/>
+
+  <!-- Subtle precision grid -->
+  <g stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1">
+    <line x1="128" y1="0" x2="128" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="512"/>
+    <line x1="384" y1="0" x2="384" y2="512"/>
+    <line x1="0" y1="128" x2="512" y2="128"/>
+    <line x1="0" y1="256" x2="512" y2="256"/>
+    <line x1="0" y1="384" x2="512" y2="384"/>
+  </g>
+
+  <!-- Outer subtle tech ring (safe inside circular avatar crop) -->
+  <circle cx="256" cy="256" r="204" fill="none" stroke="url(#gradArcA)" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Geometric Ribbon D -->
+  <g filter="url(#softGlowA)">
+    <!-- Outer sweeping D arc -->
+    <path d="M 164 128 L 254 128 C 334 128 384 178 384 256 C 384 334 334 384 254 384 L 164 384 L 164 330 L 250 330 C 296 330 326 300 326 256 C 326 212 296 182 250 182 L 164 182 Z"
+          fill="url(#gradArcA)"/>
+    <!-- Vertical spine facet -->
+    <rect x="148" y="128" width="54" height="256" rx="14" fill="url(#gradSpineA)"/>
+  </g>
+
+  <!-- Inner structured data bars + glowing laser line -->
+  <rect x="226" y="216" width="56" height="10" rx="5" fill="#94a3b8" fill-opacity="0.35"/>
+  <rect x="226" y="286" width="44" height="10" rx="5" fill="#94a3b8" fill-opacity="0.28"/>
+
+  <!-- Active cyan/emerald scan beam across center -->
+  <rect x="132" y="251" width="248" height="10" rx="5" fill="url(#scanA)" filter="url(#softGlowA)"/>
+  <!-- Verified node dot -->
+  <circle cx="290" cy="256" r="10" fill="#34d399" filter="url(#softGlowA)"/>
+  <circle cx="290" cy="256" r="4.5" fill="#ecfdf5"/>
 </svg>

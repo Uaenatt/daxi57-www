@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daxi57 Studio — 文件自動化、OCR 轉檔與資料整理工作室</title>
+    <meta
+      name="description"
+      content="Daxi57 Studio 專注於 PDF/掃描檔批次 OCR 轉 Excel/Word、Excel/CSV 資料清洗與 Python 自動化流程。具備自有地端運算工作站，敏感文件可全程離線處理不上雲。"
+    />
+    <link rel="canonical" href="https://www.daxi57.com/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("daxi57_lang");
+          if (saved === "en" || saved === "zh") {
+            document.documentElement.setAttribute("data-lang", saved);
+            document.documentElement.setAttribute("lang", saved === "en" ? "en" : "zh-Hant");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>Daxi57 Studio</span>
+        </a>
+
+        <div class="nav-wrap">
+          <nav class="nav" aria-label="Primary Navigation">
+            <a href="#services">
+              <span data-i18n="zh">服務項目</span>
+              <span data-i18n="en">Services</span>
+            </a>
+            <a href="#privacy">
+              <span data-i18n="zh">地端保密</span>
+              <span data-i18n="en">Local Privacy</span>
+            </a>
+            <a href="#showcase">
+              <span data-i18n="zh">範例展示</span>
+              <span data-i18n="en">Showcase</span>
+            </a>
+            <a href="#workflow">
+              <span data-i18n="zh">合作流程</span>
+              <span data-i18n="en">Workflow</span>
+            </a>
+            <a href="#contact">
+              <span data-i18n="zh">需求詢價</span>
+              <span data-i18n="en">Inquiry</span>
+            </a>
+          </nav>
+
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="true">繁中</button>
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="pill-row">
+          <span class="pill pill-accent">Daxi57 Studio · daxi57.com</span>
+          <span class="pill pill-teal">
+            <span data-i18n="zh">自有地端工作站・敏感文件不上雲</span>
+            <span data-i18n="en">On-Premise Workstations · Offline Privacy Option</span>
+          </span>
+          <span class="pill">
+            <span data-i18n="zh">全線上非同步交付</span>
+            <span data-i18n="en">100% Async Remote Delivery</span>
+          </span>
+        </div>
+
+        <h1 data-i18n="zh">把重複、耗時的文件與資料整理，交給精準可驗證的自動化流程。</h1>
+        <h1 data-i18n="en">Structured document conversion, data cleaning, and Python automation — built for accuracy and privacy.</h1>
+
+        <p class="hero-lead" data-i18n="zh">
+          Daxi57 Studio 專注於 <strong>PDF／掃描檔批次 OCR 轉 Excel・Word</strong>、<strong>多檔資料清洗整併</strong>與 <strong>Python 輕量自動化工具</strong>。結合程式化校對與自有本地運算設備，讓大量檔案交付更快、格式更乾淨，且機密資料不必外流至第三方雲端。
+        </p>
+        <p class="hero-lead" data-i18n="en">
+          Daxi57 Studio specializes in <strong>batch PDF/scan OCR to Excel &amp; Word</strong>, <strong>multi-file Excel/CSV cleaning</strong>, and <strong>lightweight Python batch automation</strong>. Programmatic validation keeps deliverables clean and reproducible, with dedicated local workstations available when confidential files must stay offline.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">
+            <span data-i18n="zh">索取報價與小樣本測試</span>
+            <span data-i18n="en">Request a Quote / Sample</span>
+          </a>
+          <a class="btn" href="#showcase">
+            <span data-i18n="zh">查看處理前後範例</span>
+            <span data-i18n="en">View Before &amp; After Examples</span>
+          </a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong data-i18n="zh">規格先確認・先測樣本</strong>
+            <strong data-i18n="en">Sample-First Verification</strong>
+            <span data-i18n="zh">大量案件先試做 1–2 頁確認格式，無誤再正式製作</span>
+            <span data-i18n="en">Test 1–2 sample pages to lock schema before full batch runs</span>
+          </div>
+          <div class="trust-item">
+            <strong data-i18n="zh">程式校對 + 異常標註</strong>
+            <strong data-i18n="en">Automated QA &amp; Anomaly Flags</strong>
+            <span data-i18n="zh">不只輸出檔案，同時標記模糊頁、缺漏值與加總異常</span>
+            <span data-i18n="en">Deliverables include anomaly lists for blurry scans or mismatched sums</span>
+          </div>
+          <div class="trust-item">
+            <strong data-i18n="zh">非同步文字協作</strong>
+            <strong data-i18n="en">Async Written Workflow</strong>
+            <span data-i18n="zh">免開會、免到場，12 小時內文字回覆，留存完整規格紀錄</span>
+            <span data-i18n="en">Clear written specs, no meetings needed, replies within 12 hours</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Services</span>
+            <h2 data-i18n="zh">核心接案服務與參考起價</h2>
+            <h2 data-i18n="en">Core Services &amp; Starting Rates</h2>
+            <p class="section-sub" data-i18n="zh">所有項目均採固定範圍報價，開工前確認交付格式與期限，交付後 3 日內含 2 次原規格內免費微調。</p>
+            <p class="section-sub" data-i18n="en">Fixed-scope pricing agreed upfront. Every delivery includes 2 complimentary in-scope revisions within 3 days.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">OCR · PDF → Excel / Word</span>
+              <span class="price-tag">NT$ 1,000+</span>
+            </div>
+            <h3 data-i18n="zh">PDF／掃描檔批次 OCR 轉檔</h3>
+            <h3 data-i18n="en">Batch PDF &amp; Scan OCR Conversion</h3>
+            <p data-i18n="zh">將圖片型 PDF、掃描表格、歷史紙本報表或手冊轉為結構化 Excel（<code>.xlsx</code>）或可編輯 Word（<code>.docx</code>）。</p>
+            <p data-i18n="en">Convert image PDFs, scanned multi-column tables, and archived reports into clean, editable Excel (<code>.xlsx</code>) or Word (<code>.docx</code>) files.</p>
+            <ul class="check-list">
+              <li data-i18n="zh">保留表格欄位對齊與數值型別（非亂跳格式）</li>
+              <li data-i18n="en">Preserves column alignment and numeric data types</li>
+              <li data-i18n="zh">附程式加總檢查與模糊頁／疑慮欄位標記表</li>
+              <li data-i18n="en">Includes checksum verification and flagged-cell audit sheet</li>
+              <li data-i18n="zh">支援機密文件全程地端離線辨識</li>
+              <li data-i18n="en">100% offline local-workstation processing available</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Excel · CSV · Data Prep</span>
+              <span class="price-tag">NT$ 1,500+</span>
+            </div>
+            <h3 data-i18n="zh">Excel／CSV 資料清洗與多檔整併</h3>
+            <h3 data-i18n="en">Excel / CSV Data Cleaning &amp; Consolidation</h3>
+            <p data-i18n="zh">解決跨月、跨部門數十至數百份表格欄位不一致、編碼亂碼、重複列與日期格式混亂問題。</p>
+            <p data-i18n="en">Unify dozens or hundreds of inconsistent spreadsheets—fixing encodings, duplicates, broken dates, and mismatched column headers.</p>
+            <ul class="check-list">
+              <li data-i18n="zh">多檔自動合併、去重與欄位標準化</li>
+              <li data-i18n="en">Automated merging, deduplication, and schema normalization</li>
+              <li data-i18n="zh">缺漏值與異常值獨立分頁標示，不默默覆蓋</li>
+              <li data-i18n="en">Isolates missing or out-of-range records into a review tab</li>
+              <li data-i18n="zh">交付清洗前後筆數對照與規則摘要</li>
+              <li data-i18n="en">Delivered with before/after row counts and transformation summary</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Python · Automation</span>
+              <span class="price-tag">NT$ 3,000+</span>
+            </div>
+            <h3 data-i18n="zh">Python 批次文件與資料處理小工具</h3>
+            <h3 data-i18n="en">Custom Python Batch Processing Scripts</h3>
+            <p data-i18n="zh">把每週、每月重複做的檔案拆分、重新命名、跨表比對、報表轉檔寫成可重複執行的輕量腳本。</p>
+            <p data-i18n="en">Turn recurring manual tasks—PDF splitting/renaming, cross-sheet reconciliation, format conversion—into reproducible Python tools.</p>
+            <ul class="check-list">
+              <li data-i18n="zh">乾淨原始碼 + 完整執行說明與範例輸入輸出</li>
+              <li data-i18n="en">Clean source code with setup guide and sample I/O</li>
+              <li data-i18n="zh">專注無狀態本機批次工具，免長期維運負擔</li>
+              <li data-i18n="en">Self-contained local utilities with zero server overhead</li>
+              <li data-i18n="zh">支援 Windows / macOS / Linux 環境</li>
+              <li data-i18n="en">Cross-platform support (Windows, macOS, Linux)</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">EN ↔ 繁中 · Technical Docs</span>
+              <span class="price-tag">NT$ 1,200+</span>
+            </div>
+            <h3 data-i18n="zh">技術／商務文件結構化翻譯與排版整理</h3>
+            <h3 data-i18n="en">Technical &amp; Business Document Translation</h3>
+            <p data-i18n="zh">中英雙向技術手冊、產品規格書、研究摘要與商務文件翻譯，維持原始章節、表格與專有名詞一致性。</p>
+            <p data-i18n="en">English ↔ Traditional Chinese translation for technical manuals, specs, and reports—preserving tables, structure, and consistent terminology.</p>
+            <ul class="check-list">
+              <li data-i18n="zh">附專有名詞對照表，確保全篇譯名統一</li>
+              <li data-i18n="en">Includes glossary table for consistent domain terminology</li>
+              <li data-i18n="zh">支援 Markdown、Word、Excel 雙語對照交付</li>
+              <li data-i18n="en">Delivers in Markdown, Word, or side-by-side bilingual tables</li>
+              <li data-i18n="zh">敏感文件同樣可採地端離線處理模式</li>
+              <li data-i18n="en">Offline local processing available for confidential drafts</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Local Privacy Highlight -->
+      <section id="privacy">
+        <div class="privacy-card">
+          <div>
+            <span class="section-kicker" style="color: var(--teal)">Data Confidentiality</span>
+            <h3 data-i18n="zh">為什麼選擇 Daxi57 Studio？自有地端工作站，資料可以完全不上雲。</h3>
+            <h3 data-i18n="en">Dedicated Local Workstations — Your Confidential Files Never Leave Our Hardware.</h3>
+            <p data-i18n="zh">
+              多數接案者會直接把客戶檔案上傳到公開雲端 AI 工具處理。針對企業財務報表、合約附件、內部名冊或敏感研究資料，本工作室配備自有本地 GPU 工作站，可在<strong>完全斷離第三方雲端 API</strong> 的條件下執行 OCR、資料清洗與本地模型推理，並在驗收完成後依約清除檔案。
+            </p>
+            <p data-i18n="en">
+              Unlike typical freelancers who paste client documents into public cloud chatbots, Daxi57 Studio operates dedicated on-premise GPU workstations. Sensitive financial tables, legal exhibits, or internal datasets can be processed 100% locally without calling third-party APIs—and permanently deleted upon delivery sign-off.
+            </p>
+          </div>
+          <div class="privacy-points">
+            <div class="privacy-point">
+              <strong data-i18n="zh">1. 零第三方模型訓練風險</strong>
+              <strong data-i18n="en">1. Zero Cloud Training Exposure</strong>
+              <span data-i18n="zh">離線模式不傳送任何原始文件至外部雲端平台</span>
+              <span data-i18n="en">Offline tier sends zero raw payloads to external AI services</span>
+            </div>
+            <div class="privacy-point">
+              <strong data-i18n="zh">2. 驗收後清理原始檔</strong>
+              <strong data-i18n="en">2. Clean Post-Delivery Wipe</strong>
+              <span data-i18n="zh">確認結案並過保固微調期後，清除專案暫存與原始檔</span>
+              <span data-i18n="en">Working files and source data removed once sign-off is complete</span>
+            </div>
+            <div class="privacy-point">
+              <strong data-i18n="zh">3. 範圍與權限透明</strong>
+              <strong data-i18n="en">3. Clear Scope Boundaries</strong>
+              <span data-i18n="zh">報價前先確認是否需要離線保密處理與檔案交付方式</span>
+              <span data-i18n="en">Offline handling and transfer method agreed explicitly before kickoff</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase -->
+      <section id="showcase">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Showcase</span>
+            <h2 data-i18n="zh">處理前後範例展示（公開／模擬資料）</h2>
+            <h2 data-i18n="en">Before &amp; After Technical Examples (Synthetic Data)</h2>
+            <p class="section-sub" data-i18n="zh">為保護客戶隱私，以下展示皆以模擬資料呈現實際交付品質、資料結構與異常檢查方式。</p>
+            <p class="section-sub" data-i18n="en">To respect client confidentiality, examples below use synthetic datasets illustrating deliverable structure and QA validation.</p>
+          </div>
+        </div>
+
+        <div class="showcase-list">
+          <!-- Case 1 -->
+          <article class="showcase-card">
+            <div class="showcase-header">
+              <div>
+                <h3 data-i18n="zh">範例 01｜掃描多欄 PDF 報表 → 結構化 Excel（附自動核對摘要）</h3>
+                <h3 data-i18n="en">Example 01｜Scanned Multi-Column PDF → Validated Excel + QA Sheet</h3>
+                <p data-i18n="zh">解決傾斜掃描、千分位錯判、跨頁表頭重複與加總遺漏問題。</p>
+                <p data-i18n="en">Handles skewed scans, numeric formatting errors, repeated page headers, and subtotal checks.</p>
+              </div>
+              <span class="sample-badge" data-i18n="zh">模擬範例 Demo</span>
+              <span class="sample-badge" data-i18n="en">Synthetic Demo</span>
+            </div>
+            <div class="ba-grid">
+              <div class="ba-box">
+                <span class="ba-label">Before · Raw Scanned PDF / OCR Noise</span>
+                <pre class="mono-block">INV-2026-041  2026/03/02  備品採購-A   1,25O  x 4  =  5,000
+INV-2026-042  2026.3.5    耗材補充     880   x 12 = 10,560
+--- Page 2 Header Repeated ---
+INV-2026-043  115/03/08   檢測費(含稅)  [模糊] x 1  =  3,200</pre>
+              </div>
+              <div class="ba-box ba-after">
+                <span class="ba-label">After · Clean Excel + QA Flag Column</span>
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Doc_ID</th>
+                      <th>Date (ISO)</th>
+                      <th>Unit</th>
+                      <th>Qty</th>
+                      <th>Total</th>
+                      <th>QA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>INV-2026-041</td>
+                      <td>2026-03-02</td>
+                      <td>1250</td>
+                      <td>4</td>
+                      <td>5000</td>
+                      <td class="status-ok">OK</td>
+                    </tr>
+                    <tr>
+                      <td>INV-2026-042</td>
+                      <td>2026-03-05</td>
+                      <td>880</td>
+                      <td>12</td>
+                      <td>10560</td>
+                      <td class="status-ok">OK</td>
+                    </tr>
+                    <tr>
+                      <td>INV-2026-043</td>
+                      <td>2026-03-08</td>
+                      <td>3200*</td>
+                      <td>1</td>
+                      <td>3200</td>
+                      <td class="status-flag">FLAG p.2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="showcase-card">
+            <div class="showcase-header">
+              <div>
+                <h3 data-i18n="zh">範例 02｜多份雜亂 Excel／CSV 批次清洗與去重整併</h3>
+                <h3 data-i18n="en">Example 02｜Multi-File Spreadsheet Cleaning &amp; Deduplication</h3>
+                <p data-i18n="zh">將不同欄位命名、Big5/UTF-8 混雜、全半形不一的表格統一成可直接分析的主檔。</p>
+                <p data-i18n="en">Merges files with inconsistent headers, mixed encodings, full-width digits, and duplicate records into one clean master file.</p>
+              </div>
+              <span class="sample-badge" data-i18n="zh">模擬範例 Demo</span>
+              <span class="sample-badge" data-i18n="en">Synthetic Demo</span>
+            </div>
+            <div class="ba-grid">
+              <div class="ba-box">
+                <span class="ba-label">Before · 12 Monthly Exports (Inconsistent)</span>
+                <pre class="mono-block">file_01.csv (Big5):  客戶代號 | 電話       | 金額
+                     C-001    | 0912-345678| NT$ 2,400
+file_02.xlsx (UTF8): ID       | 手機       | 總計
+                     c-001    | ０９１２３４５６７８ | 2400  (duplicate)</pre>
+              </div>
+              <div class="ba-box ba-after">
+                <span class="ba-label">After · Unified Schema + Audit Log</span>
+                <pre class="mono-block">Master output: clean_master_2026.xlsx
+• Files merged:        12 files (4,820 raw rows)
+• Exact/ID duplicates: 194 removed → logged in tab [removed_dups]
+• Normalized fields:   customer_id (UPPER), phone (digits), amount (INT)
+• Invalid rows:        7 flagged  → logged in tab [needs_review]</pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="showcase-card">
+            <div class="showcase-header">
+              <div>
+                <h3 data-i18n="zh">範例 03｜Python 批次檔案整理與報表自動化腳本</h3>
+                <h3 data-i18n="en">Example 03｜Reproducible Python Batch Automation Pipeline</h3>
+                <p data-i18n="zh">針對大量 PDF 拆頁、依內容自動命名分類並產出對帳清單，一鍵重跑零人工失誤。</p>
+                <p data-i18n="en">Splits multi-document PDFs, renames files from extracted metadata, and outputs an index spreadsheet in seconds.</p>
+              </div>
+              <span class="sample-badge" data-i18n="zh">模擬範例 Demo</span>
+              <span class="sample-badge" data-i18n="en">Synthetic Demo</span>
+            </div>
+            <div class="ba-grid">
+              <div class="ba-box">
+                <span class="ba-label">Before · Manual Weekly Routine (~3 hrs/week)</span>
+                <pre class="mono-block">inbox/
+├── scan_202603_all.pdf  (84 pages mixed)
+└── manual_tracking.xlsx (copy-pasted by hand)</pre>
+              </div>
+              <div class="ba-box ba-after">
+                <span class="ba-label">After · Single Command (&lt; 15 sec)</span>
+                <pre class="mono-block">output/
+├── 2026-03_VendorA_INV041.pdf
+├── 2026-03_VendorB_INV042.pdf
+├── ... (42 split &amp; renamed files)
+└── batch_index_and_qa.xlsx  (100% matched)</pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Workflow -->
+      <section id="workflow">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Workflow</span>
+            <h2 data-i18n="zh">透明、非同步的合作流程</h2>
+            <h2 data-i18n="en">Transparent, Async 4-Step Workflow</h2>
+            <p class="section-sub" data-i18n="zh">全程以文字清楚對齊規格，免去反覆通話與來回猜測。</p>
+            <p class="section-sub" data-i18n="en">Written specs from start to finish—predictable timelines with no unnecessary meetings.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="zh">提供樣本與需求</h3>
+            <h3 data-i18n="en">Share Sample &amp; Scope</h3>
+            <p data-i18n="zh">傳送 1–2 頁樣本（可遮蔽敏資）、總檔數／頁數、期望輸出格式與截止日期。</p>
+            <p data-i18n="en">Send 1–2 redacted sample pages, total volume, desired output format, and deadline.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="zh">確認報價與格式</h3>
+            <h3 data-i18n="en">Lock Quote &amp; Schema</h3>
+            <p data-i18n="zh">12 小時內回覆固定報價、交期與是否啟用地端離線處理；大量案可先確認小樣本成品。</p>
+            <p data-i18n="en">Receive fixed pricing and timeline within 12 hours; optional mini-sample check for large batches.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="zh">批次製作與校對</h3>
+            <h3 data-i18n="en">Batch Run &amp; QA</h3>
+            <p data-i18n="zh">執行自動化處理並搭配規則校對與人工抽檢，整理異常標記摘要。</p>
+            <p data-i18n="en">Automated processing combined with validation checks and manual spot-auditing.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3 data-i18n="zh">驗收交付與微調</h3>
+            <h3 data-i18n="en">Delivery &amp; Revisions</h3>
+            <p data-i18n="zh">交付成品與檢查摘要；3 日內含 2 次原規格內免費微調，結案後依約清除原始檔。</p>
+            <p data-i18n="en">Final deliverables + QA notes; 2 free in-scope revisions within 3 days, followed by clean deletion.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inquiry / Contact -->
+      <section id="contact">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Inquiry</span>
+            <h2 data-i18n="zh">需求詢價與合作聯絡</h2>
+            <h2 data-i18n="en">Start a Project / Request a Quote</h2>
+          </div>
+        </div>
+
+        <div class="inquiry-box">
+          <div>
+            <h3 style="margin-top: 0" data-i18n="zh">直接貼上右側範本，最快 12 小時內報價</h3>
+            <h3 style="margin-top: 0" data-i18n="en">Send a short brief — receive a fixed quote within 12 hours</h3>
+            <p data-i18n="zh">
+              為確保雙方資訊清楚並保障交易流程，建議透過接案平台（如 <strong>Tasker 出任務</strong>）站內訊息傳送需求與樣本檔案；若屬高度機密檔案，可於確認合作後再安排加密傳輸。
+            </p>
+            <p data-i18n="en">
+              For clear scope tracking, please send the brief template and redacted sample files via your preferred freelancing platform messaging (e.g., <strong>Tasker</strong>). Encrypted transfer can be arranged for confidential files upon kickoff.
+            </p>
+            <ul class="check-list">
+              <li data-i18n="zh">回覆時段：每日非同步回覆（通常 12 小時內）</li>
+              <li data-i18n="en">Response SLA: Async replies within 12 hours</li>
+              <li data-i18n="zh">支援語言：繁體中文 / English</li>
+              <li data-i18n="en">Languages: Traditional Chinese / English</li>
+              <li data-i18n="zh">專案類型：不接論文／作業代寫，專注工程、資料與文件處理</li>
+              <li data-i18n="en">Policy: Engineering, data &amp; document processing only (no academic ghostwriting)</li>
+            </ul>
+          </div>
+
+          <div>
+            <pre id="brief-zh" class="template-pre" data-i18n="zh">【Daxi57 Studio 詢價範本】
+1. 服務項目：（PDF OCR 轉檔 / Excel 清洗 / Python 工具 / 技術翻譯）
+2. 檔案類型與數量：（例：掃描 PDF 共 60 頁，含表格）
+3. 期望交付格式：（例：單一 .xlsx 檔，依年份分頁）
+4. 保密需求：（一般 / 需全程地端離線處理不上雲）
+5. 期望交期：（例：2026/XX/XX 前）</pre>
+
+            <pre id="brief-en" class="template-pre" data-i18n="en">[Daxi57 Studio Project Brief]
+1. Service: (PDF OCR / Excel Cleaning / Python Script / Translation)
+2. Input volume: (e.g. 60 scanned PDF pages with tables)
+3. Desired output: (e.g. clean .xlsx with one sheet per year)
+4. Privacy tier: (Standard / Strictly offline local processing)
+5. Target deadline: (YYYY-MM-DD)</pre>
+
+            <div>
+              <button type="button" class="btn btn-primary" id="copy-brief-btn">
+                <span data-i18n="zh">複製詢價範本</span>
+                <span data-i18n="en">Copy Brief Template</span>
+              </button>
+              <span id="copy-status" class="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© 2026 Daxi57 Studio · www.daxi57.com</span>
+        <div class="footer-links">
+          <a href="#services"><span data-i18n="zh">服務項目</span><span data-i18n="en">Services</span></a>
+          <a href="#privacy"><span data-i18n="zh">地端保密</span><span data-i18n="en">Local Privacy</span></a>
+          <a href="#showcase"><span data-i18n="zh">範例展示</span><span data-i18n="en">Showcase</span></a>
+          <a href="#contact"><span data-i18n="zh">需求詢價</span><span data-i18n="en">Inquiry</span></a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll("[data-set-lang]");
+        function applyLang(lang) {
+          root.setAttribute("data-lang", lang);
+          root.setAttribute("lang", lang === "en" ? "en" : "zh-Hant");
+          buttons.forEach(function (btn) {
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === lang ? "true" : "false");
+          });
+          try {
+            localStorage.setItem("daxi57_lang", lang);
+          } catch (e) {}
+        }
+        applyLang(root.getAttribute("data-lang") === "en" ? "en" : "zh");
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyLang(btn.getAttribute("data-set-lang"));
+          });
+        });
+
+        var copyBtn = document.getElementById("copy-brief-btn");
+        var status = document.getElementById("copy-status");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var isEn = root.getAttribute("data-lang") === "en";
+            var el = document.getElementById(isEn ? "brief-en" : "brief-zh");
+            var text = el ? el.textContent : "";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () {
+                status.textContent = isEn ? "Copied!" : "已複製到剪貼簿";
+                setTimeout(function () { status.textContent = ""; }, 2200);
+              });
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
